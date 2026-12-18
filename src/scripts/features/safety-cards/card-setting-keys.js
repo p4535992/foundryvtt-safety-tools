@@ -3,7 +3,7 @@
  * @module
  */
 
-import { MODULE_PATH } from "../../constants.js";
+import { MODULE_ID, MODULE_PATH } from "../../constants.js";
 
 /** Settings keys shared by every safety card. */
 export const CARD_SETTING_KEYS = Object.freeze({
@@ -33,5 +33,5 @@ export function cardSoundSettingKey(cardName) {
  * @returns {string}
  */
 export function defaultCardSoundPath() {
-  return `${MODULE_PATH}/assets/defaultSounds/alert.wav`;
+  return `${MODULE_PATH}/assets/sounds/custom/${MODULE_ID}/shared/music/alert.wav`;
 }
