@@ -1,0 +1,133 @@
+{
+  "safety-tools": {
+    "Control": {
+      "Title": "Safety Tools",
+      "Dummy": "Active tool that does nothing"
+    },
+    "Cards": {
+      "X": {
+        "Name": "The X Card",
+        "Description": "Stop play immediately."
+      },
+      "O": {
+        "Name": "The O Card",
+        "Description": "Keep going!"
+      },
+      "N": {
+        "Name": "The F Card",
+        "Description": "Please fade to black."
+      },
+      "Pause": {
+        "Name": "Pause",
+        "Description": "Pause play temporarily."
+      },
+      "Resume": {
+        "Name": "Resume",
+        "Description": "Please resume play."
+      },
+      "FastForward": {
+        "Name": "Fast Forward",
+        "Description": "Let's fast forward through this."
+      },
+      "Rewind": {
+        "Name": "Rewind",
+        "Description": "Let's go back and redo this."
+      }
+    },
+    "Settings": {
+      "ReportIssue": "Report an issue",
+      "Debug": {
+        "Name": "Enable debug logging",
+        "Hint": "Write additional module messages to this browser's console. Foundry's global hook debugging is unchanged."
+      },
+      "Reset": {
+        "Name": "Restore defaults",
+        "Label": "Reset settings to default",
+        "Confirm": "Reset settings",
+        "Cancel": "Cancel",
+        "Prompt": "Restore this module’s visible settings to their defaults? World settings affect everyone. Personal settings apply to your user or browser. Save other pending edits before continuing."
+      },
+      "GMOnly": {
+        "Name": "GM Only?",
+        "Hint": "Safety cards are only shown to the GM."
+      },
+      "XCardType": {
+        "Name": "X Card",
+        "Hint": "This card immediately stops play due to content.",
+        "Sound": {
+          "Name": "X Card sound",
+          "Hint": "leave blank for none"
+        }
+      },
+      "OCardType": {
+        "Name": "O Card",
+        "Hint": "This card indicates that a player is okay with the content.",
+        "Sound": {
+          "Name": "O Card sound",
+          "Hint": "leave blank for none"
+        }
+      },
+      "NCardType": {
+        "Name": "F card",
+        "Hint": "This card indicates that content is heading towards an 'X' and provides the opportunity to change the content or 'fade to black'.",
+        "Sound": {
+          "Name": "F card sound",
+          "Hint": "leave blank for none"
+        }
+      },
+      "PauseCardType": {
+        "Name": "Pause Card",
+        "Hint": "This card indicates that play should pause.",
+        "Sound": {
+          "Name": "Pause Card sound",
+          "Hint": "leave blank for none"
+        }
+      },
+      "ResumeCardType": {
+        "Name": "Resume Card",
+        "Hint": "This card indicates that play should resume after it has been paused.",
+        "Sound": {
+          "Name": "Resume Card sound",
+          "Hint": "leave blank for none"
+        }
+      },
+      "FastForwardCardType": {
+        "Name": "Fast Forward Card",
+        "Hint": "This card indicates that play should skip ahead due to pacing or content.",
+        "Sound": {
+          "Name": "Fast Forward Card sound",
+          "Hint": "leave blank for none"
+        }
+      },
+      "RewindCardType": {
+        "Name": "Rewind Card",
+        "Hint": "This card indicates that play should rewind before an event and resume.",
+        "Sound": {
+          "Name": "Rewind Card sound",
+          "Hint": "leave blank for none"
+        }
+      }
+    },
+    "SettingsValue": {
+      "Disabled": "Disabled",
+      "ShowAsIcon": "Show as icon",
+      "ShowAsText": "Show as text"
+    },
+    "Application": {
+      "Title": "Module settings",
+      "Description": "Manage this module's diagnostics for your current client.",
+      "DebugLabel": "Debug logging",
+      "Enabled": "Enabled",
+      "Disabled": "Disabled",
+      "EnableDebug": "Enable debug logging",
+      "DisableDebug": "Disable debug logging",
+      "Note": "Saved for this client."
+    },
+    "Warnings": {
+      "LibWrapperFallback": "This module is using its basic libWrapper fallback. Enable the libWrapper module to improve compatibility with other modules."
+    },
+    "Errors": {
+      "Operation": "{operation} failed. See the browser console for details."
+    }
+  }
+}

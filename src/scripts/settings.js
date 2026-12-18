@@ -1,183 +1,100 @@
-import "./api.js";
-import { SafetyCardName } from "./SafetyCardName.js";
-import CONSTANTS from "./constants.js";
-import { SafetyCardViewOptions } from "../module.js";
+/**
+ * Manage client diagnostics and configuration.
+ * @module
+ */
 
-// export const registerKeybindings = function(): void {
-//     // Hand
-//     game.keybindings.register(CONSTANTS.MODULE_NAME, "raiseHand", {
-//         name: 'Raise Hand',
-//         hint: 'Toogle Raise Hand',
-//         editable: [{ key: "KeyH", modifiers: []}],
-//         onDown: () => {
-//             API.toggle();
-//         },
-//         onUp: () => {
-//         },
-//         restricted: false,  // Restrict this Keybinding to gamemaster only?
-//         reservedModifiers: [],
-//         precedence: CONST.KEYBINDING_PRECEDENCE.NORMAL
-//     });
-//     // X-Card
-//     game.keybindings.register(CONSTANTS.MODULE_NAME, "xCard", {
-//         name: 'X Card',
-//         hint: 'This will open the X-Card.',
-//         editable: [{ key: "KeyX", modifiers: []}],
-//         onDown: () => {
-//             if ( game.settings.get(CONSTANTS.MODULE_NAME, "xcard") ) {
-//                 API.showXCardDialogForEveryoneSocket();
-//             }
-//         },
-//         onUp: () => {
-//         },
-//         restricted: false,  // Restrict this Keybinding to gamemaster only?
-//         reservedModifiers: [],
-//         precedence: CONST.KEYBINDING_PRECEDENCE.NORMAL
-//     });
-// }
-export const registerSettings = function () {
-    game.settings.registerMenu(CONSTANTS.MODULE_NAME, "resetAllSettings", {
-        name: `${CONSTANTS.MODULE_NAME}.setting.reset.name`,
-        hint: `${CONSTANTS.MODULE_NAME}.setting.reset.hint`,
-        icon: "fas fa-coins",
-        type: ResetSettingsDialog,
-        restricted: true,
-    });
-    // =====================================================================
-    game.settings.register(CONSTANTS.MODULE_NAME, "GMOnly", {
-        name: `${CONSTANTS.MODULE_NAME}.Settings.GMOnly.Name`,
-        hint: `${CONSTANTS.MODULE_NAME}.Settings.GMOnly.Hint`,
-        scope: "world",
-        config: true,
-        type: Boolean,
-        default: false,
-        onChange: (newValue) => {
-            this.cards.forEach((card) => {
-                card.setGmOnly(newValue.valueOf());
-            });
-        },
-    });
-    if (foundry.utils.isNewerVersion(game.version, 13)) {
-        Object.values(SafetyCardName).map((cardName) => {
-            // new SafetyCard(ui, cardName, game)
-            const settingName = `${cardName}CardType`;
-            game.settings.register(CONSTANTS.MODULE_NAME, settingName, {
-                name: `${CONSTANTS.MODULE_NAME}.Settings.${settingName}.Name`,
-                hint: `${CONSTANTS.MODULE_NAME}.Settings.${settingName}.Hint`,
-                scope: "world",
-                config: true,
-                type: String,
-                choices: {
-                    [SafetyCardViewOptions.Disabled]: `${CONSTANTS.MODULE_NAME}.SettingsValue.Disabled`,
-                    [SafetyCardViewOptions.ShowAsText]: `${CONSTANTS.MODULE_NAME}.SettingsValue.ShowAsText`,
-                    [SafetyCardViewOptions.ShowAsIcon]: `${CONSTANTS.MODULE_NAME}.SettingsValue.ShowAsIcon`,
-                },
-                default: SafetyCardViewOptions.ShowAsIcon,
-                onChange: newValue => {
-                    const card = SafetyCardViewOptions.cards?.[cardName];
-                    if ( card ) {
-                        card.viewOption = newValue;
-                        card.updateIcon();
-                    }
-                    ui.controls?.render(true);
-                },
-            });
-        const settingSoundName = `${cardName}CardSound`;
-        game.settings.register(CONSTANTS.MODULE_NAME, settingSoundName, {
-            name: `${CONSTANTS.MODULE_NAME}.Settings.${settingName}.Sound.Name`,
-            hint: `${CONSTANTS.MODULE_NAME}.Settings.${settingName}.Sound.Hint`,
-            scope: "world",
-            config: true,
-            type: String,
-            // This should be constrained to audio in the filepicker, but this is
-            // absent from the SettingConfig type apparently?
-            // filePicker: "audio",
-            default: `modules/${CONSTANTS.MODULE_NAME}/assets/defaultSounds/alert.wav`,
-        });
-    });
-    }
-    else {
-        Object.values(SafetyCardName).map((cardName) => {
-            // new SafetyCard(ui, cardName, game)
-            const settingName = `${cardName}CardType`;
-            game.settings.register(CONSTANTS.MODULE_NAME, settingName, {
-                name: `${CONSTANTS.MODULE_NAME}.Settings.${settingName}.Name`,
-                hint: `${CONSTANTS.MODULE_NAME}.Settings.${settingName}.Hint`,
-                scope: "world",
-                config: true,
-                type: String,
-                choices: {
-                    [SafetyCardViewOptions.Disabled]: `${CONSTANTS.MODULE_NAME}.SettingsValue.Disabled`,
-                    [SafetyCardViewOptions.ShowAsText]: `${CONSTANTS.MODULE_NAME}.SettingsValue.ShowAsText`,
-                    [SafetyCardViewOptions.ShowAsIcon]: `${CONSTANTS.MODULE_NAME}.SettingsValue.ShowAsIcon`,
-                },
-                default: SafetyCardViewOptions.ShowAsIcon,
-                onChange: (newValue) => {
-                    this.viewOption = newValue;
-                    print(this.viewOption)
-                    this.updateIcon();
-                    ui?.controls?.render(true);
-                },
-            });
-        const settingSoundName = `${cardName}CardSound`;
-        game.settings.register(CONSTANTS.MODULE_NAME, settingSoundName, {
-            name: `${CONSTANTS.MODULE_NAME}.Settings.${settingName}.Sound.Name`,
-            hint: `${CONSTANTS.MODULE_NAME}.Settings.${settingName}.Sound.Hint`,
-            scope: "world",
-            config: true,
-            type: String,
-            // This should be constrained to audio in the filepicker, but this is
-            // absent from the SettingConfig type apparently?
-            // filePicker: "audio",
-            default: `modules/${CONSTANTS.MODULE_NAME}/assets/defaultSounds/alert.wav`,
-        });
-    });
-    }
-    // ========================================================================
-    game.settings.register(CONSTANTS.MODULE_NAME, "debug", {
-        name: `${CONSTANTS.MODULE_NAME}.setting.debug.name`,
-        hint: `${CONSTANTS.MODULE_NAME}.setting.debug.hint`,
-        scope: "client",
-        config: true,
-        default: false,
-        type: Boolean,
-    });
-};
-class ResetSettingsDialog extends FormApplication {
-    constructor(...args) {
-        //@ts-ignore
-        super(...args);
-        //@ts-ignore
-        return new Dialog({
-            title: game.i18n.localize(`${CONSTANTS.MODULE_NAME}.dialogs.resetsettings.title`),
-            content:
-                '<p style="margin-bottom:1rem;">' +
-                game.i18n.localize(`${CONSTANTS.MODULE_NAME}.dialogs.resetsettings.content`) +
-                "</p>",
-            buttons: {
-                confirm: {
-                    icon: '<i class="fas fa-check"></i>',
-                    label: game.i18n.localize(`${CONSTANTS.MODULE_NAME}.dialogs.resetsettings.confirm`),
-                    callback: async () => {
-                        //@ts-ignore
-                        for (let setting of game.settings.storage
-                            .get("world")
-                            .filter((setting) => setting.key.startsWith(`${CONSTANTS.MODULE_NAME}.`))) {
-                            console.log(`Reset setting '${setting.key}'`);
-                            await setting.delete();
-                        }
-                        //window.location.reload();
-                    },
-                },
-                cancel: {
-                    icon: '<i class="fas fa-times"></i>',
-                    label: game.i18n.localize(`${CONSTANTS.MODULE_NAME}.dialogs.resetsettings.cancel`),
-                },
-            },
-            default: "cancel",
-        });
-    }
-    async _updateObject(event, formData) {
-        // do nothing
-    }
+import { MODULE_ID, translationKey } from "./constants.js";
+import { registerResetMenu } from "./settings-reset.js";
+import { configureLogging } from "./logger.js";
+
+/** Module-scoped settings keys for diagnostics. */
+export const SETTING_KEYS = Object.freeze({
+  debug: "debug",
+});
+
+/**
+ * Read the issue tracker from the installed module's manifest.
+ * @returns {string | null}
+ */
+export function getIssueTrackerUrl() {
+  const url = URL.parse(game.modules.get(MODULE_ID)?.bugs ?? "");
+  return url?.protocol === "https:" || url?.protocol === "http:" ? url.href : null;
+}
+
+/**
+ * Add a read-only link beside this module's registered settings.
+ * @param {unknown} _app
+ * @param {HTMLElement} element
+ * @returns {void}
+ */
+function addIssueTrackerLink(_app, element) {
+  const settings =
+    element.querySelector(`[name="${MODULE_ID}.${SETTING_KEYS.debug}"]`)?.closest(".form-group")?.parentElement ??
+    element.querySelector(`.tab[data-tab="${MODULE_ID}"]`);
+  if (!settings || settings.querySelector(`[id="${MODULE_ID}-issue-tracker"]`)) return;
+
+  const href = getIssueTrackerUrl();
+  if (!href) return;
+
+  const link = document.createElement("a");
+  link.href = href;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.textContent = game.i18n.localize(translationKey("Settings.ReportIssue"));
+
+  const row = document.createElement("div");
+  row.id = `${MODULE_ID}-issue-tracker`;
+  row.className = "form-group";
+  row.append(link);
+  settings.append(row);
+}
+
+/**
+ * Register the client debug setting and the issue tracker link.
+ * @returns {void}
+ */
+export function registerSettings() {
+  game.settings.register(MODULE_ID, SETTING_KEYS.debug, {
+    name: translationKey("Settings.Debug.Name"),
+    hint: translationKey("Settings.Debug.Hint"),
+    scope: "client",
+    config: true,
+    type: Boolean,
+    default: false,
+    /**
+     * Update the client logger after a settings change.
+     * @param {boolean} debug
+     * @returns {void}
+     */
+    onChange: (debug) => configureLogging({ debug }),
+  });
+  registerResetMenu();
+  Hooks.on("renderSettingsConfig", addIssueTrackerLink);
+}
+
+/**
+ * Apply the saved logging preference during setup.
+ * @returns {void}
+ */
+export function initializeSettings() {
+  // Stored settings become readable during setup, after registration in init.
+  configureLogging({ debug: game.settings.get(MODULE_ID, SETTING_KEYS.debug) });
+}
+
+/**
+ * Read this client's debug setting.
+ * @returns {boolean}
+ */
+export function getDebugEnabled() {
+  return game.settings.get(MODULE_ID, SETTING_KEYS.debug);
+}
+
+/**
+ * Persist the client's debug preference.
+ * @param {boolean} enabled
+ * @returns {Promise<boolean>}
+ */
+export async function setDebugEnabled(enabled) {
+  if (typeof enabled !== "boolean") throw new TypeError("The debug setting must be a boolean.");
+  return game.settings.set(MODULE_ID, SETTING_KEYS.debug, enabled);
 }

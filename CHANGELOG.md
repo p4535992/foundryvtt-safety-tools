@@ -1,10 +1,39 @@
+# Changelog
+
+Notable changes to Safety Tools are recorded here. Entries are curated by maintainers, following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [14.1.0] - 2026-12-18
+
+### Added
+
+- The module now targets Foundry VTT 14 only and is built with the JavaScript module template toolchain: Node.js 24, Vite 8, ESLint 10, Prettier, TypeDoc and the built-in Node test runner.
+- `npm run check` validates identity, translations, formatting, types, documentation, tests and the production build.
+- GMs can restore the module’s visible settings to their registered defaults from Configure Settings after confirming the reset.
+- The module settings window shows the installed version, the client debug switch and a link to the issue tracker.
+
+### Changed
+
+- Cards are delivered with Foundry’s native user queries. The `socketlib` module dependency is no longer required.
+- The card window uses Foundry’s ApplicationV2 with the Handlebars application mixin, and the card styles are scoped to the module.
+- Translation files moved to `src/lang/` and use the manifest ID as their only root key.
+- The `showCard` query action and the `api.showCard()` and `api.showCardArr()` methods replace the socketlib registration.
+- The scene control group is registered for Foundry 14 controls, and the canvas layer is created during the setup hook.
+
+### Removed
+
+- Removed the legacy Rollup configuration, the `utils/` scripts and the old GitHub release workflow.
+
+## Earlier releases
+
 ### 14.0.0 (BETA)
 
 - Just updated manifest
 
 ### 13.0.0
 
-- Update for fvtt 13 t y to @Dewniel41 and the PR https://github.com/p4535992/foundryvtt-safety-tools/pull/9
+- Update for fvtt 13 ty to @Dewniel41 and the PR https://github.com/p4535992/foundryvtt-safety-tools/pull/9
 
 ### 12.0.0
 
@@ -26,61 +55,28 @@
 
 - Update for fvtt10
 
-## [0.4.0] - 2022-01-16
+### 0.4.0 - 2022-01-16
 
-### Added
+- Added: Support for Foundry 9
+- Removed: Support for Foundry 0.7
 
-* Support for Foundry 9
+### 0.3.0 - 2021-09-10
 
-### Removed
+- Added: Setting to toggle whether or not cards are shown to the GM only
 
-* Support for Foundry 0.7
+### 0.2.2 - 2021-07-01
 
-[0.4.0]: https://github.com/SpectralCiphers/safety-tools/compare/v0.3.0...v0.4.0
+- Added: French translations (thanks to Nicolas Brouet)
+- Changed: Declare support for Foundry 0.8.8
 
+### 0.2.1 - 2021-06-15
 
-## [0.3.0] - 2021-09-10
+- Changed: Declare support for Foundry 0.8.7
 
-### Added
+### 0.2.0 - 2021-06-04
 
-* Setting to toggle whether or not cards are shown to the GM only
+- Added: Add support for Foundry VTT 0.7.x
 
-[0.3.0]: https://github.com/SpectralCiphers/safety-tools/compare/v0.2.2...v0.3.0
+### 0.1.0 - 2021-06-02
 
-
-## [0.2.2] - 2021-07-01
-
-### Added
-
-* French translations (thanks to Nicolas Brouet)
-
-### Changed
-
-* Declare support for Foundry 0.8.8
-
-[0.2.2]: https://github.com/SpectralCiphers/safety-tools/compare/v0.2.1...v0.2.2
-
-
-## [0.2.1] - 2021-06-15
-
-### Changed
-
-* Declare support for Foundry 0.8.7
-
-[0.2.1]: https://github.com/SpectralCiphers/safety-tools/compare/v0.2.0...v0.2.1
-
-
-## [0.2.0] - 2021-06-04
-
-### Added
-
-* Add support for Foundry VTT 0.7.x
-
-[0.2.0]: https://github.com/SpectralCiphers/safety-tools/compare/v0.1.0...v0.2.0
-
-
-## [0.1.0] - 2021-06-02
-
-Initial release!
-
-[0.1.0]: https://github.com/SpectralCiphers/safety-tools/tree/v0.1.0
+- Initial release!

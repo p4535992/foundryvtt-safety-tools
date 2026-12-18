@@ -1,0 +1,25 @@
+/**
+ * Provide the canvas layer selected by the safety cards control group.
+ * @module
+ */
+
+/** @import { SafetyToolsLayerClass } from "../../types.js" */
+
+/**
+ * Resolve Foundry's interaction layer base class.
+ * @returns {SafetyToolsLayerClass}
+ */
+function resolveInteractionLayer() {
+  const layer = globalThis.foundry?.canvas?.layers?.InteractionLayer ?? globalThis.InteractionLayer;
+  if (typeof layer !== "function") throw new Error("Foundry's InteractionLayer is unavailable.");
+  return layer;
+}
+
+/**
+ * Create the no-op interaction layer used by the safety cards control group.
+ * @returns {SafetyToolsLayerClass}
+ */
+export function createSafetyToolsLayer() {
+  const InteractionLayer = resolveInteractionLayer();
+  return class SafetyToolsLayer extends InteractionLayer {};
+}

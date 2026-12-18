@@ -1,0 +1,104 @@
+{
+  "safety-tools": {
+    "Control": {
+      "Title": "Outils de sécurité"
+    },
+    "Cards": {
+      "X": {
+        "Name": "Carte X",
+        "Description": "Cessons le jeu immédiatement."
+      },
+      "O": {
+        "Name": "Carte O",
+        "Description": "Continuons !"
+      },
+      "N": {
+        "Name": "Carte N",
+        "Description": "Passons cette scène."
+      },
+      "Pause": {
+        "Name": "Pause",
+        "Description": "Suspendons le jeu."
+      },
+      "Resume": {
+        "Name": "Reprise",
+        "Description": "Reprenons le jeu."
+      },
+      "FastForward": {
+        "Name": "Avance Rapide",
+        "Description": "Passons rapidement à la suite."
+      },
+      "Rewind": {
+        "Name": "Rembobinage",
+        "Description": "Revenons en arrière et rejouons ça."
+      }
+    },
+    "Settings": {
+      "GMOnly": {
+        "Name": "Uniquement le MJ ?",
+        "Hint": "Les cartes sont visibles seulement au MJ."
+      },
+      "XCardType": {
+        "Name": "Carte X",
+        "Hint": "Cette carte stoppe le jeu immédiatement à cause d'un souci de contenu.",
+        "Sound": {
+          "Name": "Son Carte X",
+          "Hint": "Laisser vide pour aucun."
+        }
+      },
+      "OCardType": {
+        "Name": "Carte O",
+        "Hint": "Cette carte indique qu'un joueur est en accord avec le contenu du jeu.",
+        "Sound": {
+          "Name": "Son Carte O",
+          "Hint": "Laisser vide pour aucun."
+        }
+      },
+      "NCardType": {
+        "Name": "Carte N",
+        "Hint": "Cette carte indique que le contenu se dirige vers un ‘X’ et propose une opportunité de changer de direction ou de passer à la scène suivante (‘fondu au noir’).",
+        "Sound": {
+          "Name": "Son Carte N",
+          "Hint": "Laisser vide pour aucun."
+        }
+      },
+      "PauseCardType": {
+        "Name": "Carte Pause",
+        "Hint": "Cette carte indique que le jeu devrait être temporairement mis en pause.",
+        "Sound": {
+          "Name": "Son Carte Pause",
+          "Hint": "Laisser vide pour aucun."
+        }
+      },
+      "ResumeCardType": {
+        "Name": "Carte Reprise",
+        "Hint": "Cette carte indique que le jeu devrait reprendre, après avoir été mis en pause.",
+        "Sound": {
+          "Name": "Son Carte Reprise",
+          "Hint": "Laisser vide pour aucun."
+        }
+      },
+      "FastForwardCardType": {
+        "Name": "Carte Avance Rapide",
+        "Hint": "Cette carte indique que le jeu devrait faire une avance rapide, pour des raisons de rythme ou de contenu.",
+        "Sound": {
+          "Name": "Son Carte Avance Rapide",
+          "Hint": "Laisser vide pour aucun."
+        }
+      },
+      "RewindCardType": {
+        "Name": "Carte Rembobinage",
+        "Hint": "Cette carte indique que le jeu devrait revenir avant un événement, et reprendre différemment.",
+        "Sound": {
+          "Name": "Son Carte Rembobinage",
+          "Hint": "Laisser vide pour aucun."
+        }
+      }
+    },
+    "SettingsValue": {
+      "Disabled": "Désactivée",
+      "ShowAsIcon": "Afficher une icône",
+      "ShowAsText": "Afficher du texte"
+    }
+  }
+}

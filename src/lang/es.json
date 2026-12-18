@@ -1,0 +1,76 @@
+{
+  "safety-tools": {
+    "Control": {
+      "Title": "Herramientas de seguridad"
+    },
+    "Cards": {
+      "X": {
+        "Name": "Tarjeta X",
+        "Description": "Detenga el juego inmediatamente."
+      },
+      "O": {
+        "Name": "Tarjeta O",
+        "Description": "¡Adelante!"
+      },
+      "N": {
+        "Name": "Tarjeta N",
+        "Description": "Oculta la escena."
+      },
+      "Pause": {
+        "Name": "Pausa",
+        "Description": "Pausar el juego temporalmente."
+      },
+      "Resume": {
+        "Name": "Reanudar",
+        "Description": "Reanudar el juego."
+      },
+      "FastForward": {
+        "Name": "Avance rápido",
+        "Description": "Avancemos rápidamente a través de esto."
+      },
+      "Rewind": {
+        "Name": "Rebobinar",
+        "Description": "Rebobinemos y rehagamos esto."
+      }
+    },
+    "Settings": {
+      "GMOnly": {
+        "Name": "¿Solamente GM?",
+        "Hint": "Las tarjetas son visibles solamente al GM."
+      },
+      "XCardType": {
+        "Name": "Tarjeta X",
+        "Hint": "Esta tarjeta indica que un jugador quiere que el juego se detenga inmediatamente."
+      },
+      "OCardType": {
+        "Name": "Tarjeta O",
+        "Hint": "Esta tarjeta indica que un jugador está de acuerdo con el contenido."
+      },
+      "NCardType": {
+        "Name": "Tarjeta N",
+        "Hint": "Esta tarjeta indica que el contenido del juego esta avanzando hacia una ‘X’ y un jugador desea ocultar esta escena."
+      },
+      "PauseCardType": {
+        "Name": "Tarjeta de pausa",
+        "Hint": "Esta tarjeta indica que es necesario pausar el juego temporalmente."
+      },
+      "ResumeCardType": {
+        "Name": "Tarjeta de reanudar",
+        "Hint": "Esta tarjeta indica que el juego puedo reanudar."
+      },
+      "FastForwardCardType": {
+        "Name": "Tarjeta de avance rapido",
+        "Hint": "Esta tarjeta indica que el juego debe avanzar rápidamente por ritmo o debido al contenido."
+      },
+      "RewindCardType": {
+        "Name": "Tarjeta de rebobinado",
+        "Hint": "Esta tarjeta indica que el juego debe rebobinar antes de un evento y luego reanudar diferentemente."
+      }
+    },
+    "SettingsValue": {
+      "Disabled": "Desactivar",
+      "ShowAsIcon": "Mostrar como icono",
+      "ShowAsText": "Mostrar como texto"
+    }
+  }
+}
