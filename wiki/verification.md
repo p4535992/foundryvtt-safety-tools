@@ -40,6 +40,8 @@ On 2026-12-02, the production build loaded in a licensed Foundry 14.371 world ru
 
 The player opened and closed the settings window, received the correct module status from the GM through the native socket and the positional adapter, and received successful results from both connected users in a native broadcast. The service rejected a GM-only action from the player and a query to an unknown user ID. The runtime socket alias matched the API service and both manifest serializers preserved the true socket flag. No uncaught browser errors were observed during these checks.
 
+On 2026-12-19, the 14.1.0 production build was checked in the local Foundry 14.371 lab on D&D5e 6.1.2 and Forbidden Lands with separate GM and PLAYER sessions. The scenario covered the module API, the scene control group rebuilt from the world settings, the module canvas layer, the X card window on both clients, the bundled alert sound served by the server, the local `api.showCard()` call without broadcast, the **GM Only?** setting, a disabled card removed from the controls, the text card mode, the group kept with every card disabled, and the card keybindings: the seven `safety-tools.card<Name>` actions, the `Alt+X`, `Alt+O`, `Alt+N` and `Alt+P` defaults, a modifier-less key that does not fire, the player default, a player override and a disabled card that ignores its key. No uncaught browser errors were observed.
+
 Repeat the [runtime smoke tests](runtime.md) and [adapter checks](socketlib-migration.md#runtime-validation) after changing the template in a derived module. The runtime result above covers the named scenarios on build 14.371.
 
 ## Maintaining the verification record

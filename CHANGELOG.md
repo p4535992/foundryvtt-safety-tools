@@ -4,21 +4,13 @@ Notable changes to Safety Tools are recorded here. Entries are curated by mainta
 
 ## [Unreleased]
 
+## [14.1.0] - 2026-12-19
+
 ### Added
 
 - Every safety card registers an editable keybinding (`safety-tools.card<Name>`) in Configure Controls → Keybindings. X, O, F and Pause default to `Alt+X`, `Alt+O`, `Alt+N` and `Alt+P`, the other cards start unbound, a disabled card ignores its key, and each user can change or remove any binding.
 - The per-card sound settings open Foundry's audio file picker.
 - The manifest opts in to Foundry 14 hot reload for styles, templates and translations.
-
-### Changed
-
-- Scene controls follow the Foundry 14 contract: the safety cards group is ordered after the core groups, its tools are ordered buttons with `fa-solid` icons, activating the group activates the module canvas layer, and a settings change rebuilds the control list with a reset render. The placeholder tool is gone, and the group stays registered when every card is disabled.
-- The card window no longer passes the unsupported `focus` render option, and a card sound that cannot be played is logged instead of leaving an unhandled rejection.
-
-## [14.1.0] - 2026-12-18
-
-### Added
-
 - The module now targets Foundry VTT 14 only and is built with the JavaScript module template toolchain: Node.js 24, Vite 8, ESLint 10, Prettier, TypeDoc and the built-in Node test runner.
 - `npm run check` validates identity, translations, formatting, types, documentation, tests and the production build.
 - GMs can restore the module’s visible settings to their registered defaults from Configure Settings after confirming the reset.
@@ -26,11 +18,12 @@ Notable changes to Safety Tools are recorded here. Entries are curated by mainta
 
 ### Changed
 
+- Scene controls follow the Foundry 14 contract: the safety cards group is ordered after the core groups, its tools are ordered buttons with `fa-solid` icons, activating the group activates the module canvas layer created during the setup hook, and a settings change rebuilds the control list with a reset render. The placeholder tool is gone, and the group stays registered when every card is disabled.
+- The card window no longer passes the unsupported `focus` render option, and a card sound that cannot be played is logged instead of leaving an unhandled rejection.
 - Cards are delivered with Foundry’s native user queries. The `socketlib` module dependency is no longer required.
 - The card window uses Foundry’s ApplicationV2 with the Handlebars application mixin, and the card styles are scoped to the module.
 - Translation files moved to `src/lang/` and use the manifest ID as their only root key.
 - The `showCard` query action and the `api.showCard()` and `api.showCardArr()` methods replace the socketlib registration.
-- The scene control group is registered for Foundry 14 controls, and the canvas layer is created during the setup hook.
 
 ### Removed
 
