@@ -40,7 +40,7 @@ Release packaging preserves the source version and generates release URLs. The A
 
 | Stage   | Work                                                                                                               |
 | ------- | ------------------------------------------------------------------------------------------------------------------ |
-| `init`  | Register the client debug setting, attach `ModuleApi`, and register named query handlers on every client           |
+| `init`  | Register the client debug setting, the card keybindings, attach `ModuleApi`, and register named query handlers     |
 | `setup` | Read persisted settings, configure module logging, and register explicitly configured wrappers                     |
 | `ready` | Preload the settings template, activate the socket service, expose its runtime alias, and resolve module readiness |
 
@@ -176,6 +176,22 @@ static helpers = {
 ```
 
 Use it as `{{my-module-uppercase label}}`. Regular Handlebars expressions escape returned text. If you rename the module, update its helper names in your templates.
+
+## Card keybindings
+
+Each safety card has an editable keybinding registered during `init` in the module namespace, as `safety-tools.card<Name>` such as `safety-tools.cardX`. Foundry only accepts keybinding registrations before it initializes its own keyboard manager, so the registration belongs to the init stage.
+
+| Card         | Action                         |
+| ------------ | ------------------------------ |
+| X            | `safety-tools.cardX`           |
+| O            | `safety-tools.cardO`           |
+| N            | `safety-tools.cardN`           |
+| Pause        | `safety-tools.cardPause`       |
+| Resume       | `safety-tools.cardResume`      |
+| Fast Forward | `safety-tools.cardFastForward` |
+| Rewind       | `safety-tools.cardRewind`      |
+
+No key is bound by default. Bindings are chosen per user in **Configure Controls → Keybindings** and stored in Foundry's client `core.keybindings` setting, so a user can add a modifier or avoid a key already used by another module. Pressing a bound key raises the same card as the matching scene control button. A disabled card ignores the key and does not consume the event, and Foundry ignores keybindings while a text input has focus.
 
 ## Optional libWrapper integration
 

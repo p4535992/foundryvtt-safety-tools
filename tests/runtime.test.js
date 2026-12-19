@@ -7,6 +7,11 @@ import { HandlebarsHelpers } from "../src/scripts/handlebars-helpers.js";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { ModuleApi, moduleApi } from "../src/scripts/api.js";
+import {
+  cardKeybindingAction,
+  registerSafetyCardKeybindings,
+} from "../src/scripts/features/safety-cards/card-keybindings.js";
+import { SAFETY_CARD_NAMES } from "../src/scripts/features/safety-cards/card-names.js";
 import { onInit } from "../src/scripts/hooks/init.js";
 import { onSetup } from "../src/scripts/hooks/setup.js";
 import { onReady } from "../src/scripts/hooks/ready.js";
@@ -31,6 +36,7 @@ test("lifecycle exposes the public API and active socket after services are read
   const previousHooks = globalThis.Hooks;
   let phase = "init";
   const registered = [];
+  const keybindings = [];
   const reads = [];
   const loadedTemplates = [];
   const emitted = [];
@@ -42,6 +48,12 @@ test("lifecycle exposes the public API and active socket after services are read
     user,
     users: new Map([[user.id, user]]),
     i18n: { localize: (key) => key },
+    keybindings: {
+      register(namespace, action, data) {
+        assert.equal(phase, "init");
+        keybindings.push({ namespace, action, ...data });
+      },
+    },
     settings: {
       registerMenu(namespace, key) {
         assert.equal(phase, "init");
@@ -109,6 +121,17 @@ test("lifecycle exposes the public API and active socket after services are read
       "RewindCardSound",
     ],
   );
+  assert.deepEqual(
+    keybindings.map((entry) => `${entry.namespace}.${entry.action}`),
+    SAFETY_CARD_NAMES.map((name) => `${MODULE_ID}.${cardKeybindingAction(name)}`),
+  );
+  assert.equal(keybindings[0].name, translationKey("Keybindings.X.Name"));
+  assert.equal(keybindings[0].hint, translationKey("Keybindings.X.Hint"));
+  assert.deepEqual(
+    keybindings.map((entry) => entry.editable),
+    SAFETY_CARD_NAMES.map(() => []),
+  );
+  assert.equal(typeof keybindings[0].onDown, "function");
   assert.equal(typeof renderHooks.get("renderSettingsConfig"), "function");
   assert.equal(typeof renderHooks.get("getSceneControlButtons"), "function");
   assert.deepEqual(reads, []);
@@ -149,6 +172,47 @@ test("lifecycle exposes the public API and active socket after services are read
   assert.deepEqual(await globalThis.CONFIG.queries[`${MODULE_ID}.compat-getStatus`]({ args: [] }, { user }), {
     result: [status],
   });
+});
+
+test("card keybindings raise enabled cards and ignore disabled ones", async (t) => {
+  const previousGame = globalThis.game;
+  const previousExecute = moduleSocket.executeForEveryone;
+  const shown = [];
+  const registrations = [];
+  globalThis.game = {
+    i18n: { localize: (key) => key },
+    keybindings: {
+      register(namespace, action, data) {
+        registrations.push({ namespace, action, ...data });
+      },
+    },
+    settings: {
+      get(namespace, key) {
+        assert.equal(namespace, MODULE_ID);
+        if (key === "XCardType") return "Disabled";
+        if (key === "OCardType") return "ShowAsIcon";
+        return false;
+      },
+    },
+  };
+  moduleSocket.executeForEveryone = async (action, payload) => {
+    shown.push({ action, payload });
+  };
+  t.after(() => {
+    if (previousExecute === undefined) delete moduleSocket.executeForEveryone;
+    else moduleSocket.executeForEveryone = previousExecute;
+    if (previousGame === undefined) delete globalThis.game;
+    else globalThis.game = previousGame;
+  });
+
+  registerSafetyCardKeybindings();
+  const xCard = registrations.find((entry) => entry.action === cardKeybindingAction("X"));
+  const oCard = registrations.find((entry) => entry.action === cardKeybindingAction("O"));
+  assert.equal(xCard.onDown(), false);
+  assert.deepEqual(shown, []);
+  assert.equal(oCard.onDown(), true);
+  await Promise.resolve();
+  assert.deepEqual(shown, [{ action: "showCard", payload: { card: "O" } }]);
 });
 
 test("the public API waits for initialization and coalesces simultaneous opens", async () => {

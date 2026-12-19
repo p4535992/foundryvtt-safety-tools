@@ -27,6 +27,7 @@ Safety Tools gives a Foundry VTT 14 table the full set of safety tools described
 - Seven cards are available from the **Safety Tools** scene control group: X, O, F (fade to black), Pause, Resume, Fast Forward and Rewind.
 - Each card can be shown as an icon or as text, or disabled completely, from the module settings.
 - Each card plays a configurable sound when it is displayed. Leave the field empty for silence.
+- Each card can be raised from a keybinding in **Configure Controls → Keybindings**. No key is bound by default, so every user can choose a key and a modifier without colliding with other modules.
 - A GM can restrict every card to the GM with the **GM Only?** world setting.
 - Cards are delivered with Foundry's native user queries. No socket library dependency is required.
 - Macros and integrations can display a card locally, or request it from the other clients, through the public API.

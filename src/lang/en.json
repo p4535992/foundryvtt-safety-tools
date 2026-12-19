@@ -33,6 +33,36 @@
         "Description": "Let's go back and redo this."
       }
     },
+    "Keybindings": {
+      "X": {
+        "Name": "Raise the X Card",
+        "Hint": "Shows the card window on every active client."
+      },
+      "O": {
+        "Name": "Raise the O Card",
+        "Hint": "Shows the card window on every active client."
+      },
+      "N": {
+        "Name": "Raise the F Card",
+        "Hint": "Shows the card window on every active client."
+      },
+      "Pause": {
+        "Name": "Raise the Pause Card",
+        "Hint": "Shows the card window on every active client."
+      },
+      "Resume": {
+        "Name": "Raise the Resume Card",
+        "Hint": "Shows the card window on every active client."
+      },
+      "FastForward": {
+        "Name": "Raise the Fast Forward Card",
+        "Hint": "Shows the card window on every active client."
+      },
+      "Rewind": {
+        "Name": "Raise the Rewind Card",
+        "Hint": "Shows the card window on every active client."
+      }
+    },
     "Settings": {
       "ReportIssue": "Report an issue",
       "Debug": {

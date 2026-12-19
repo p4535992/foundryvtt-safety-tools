@@ -4,6 +4,7 @@
  */
 
 import { moduleApi } from "../api.js";
+import { registerSafetyCardKeybindings } from "../features/safety-cards/card-keybindings.js";
 import { registerSafetyCardSettings } from "../features/safety-cards/card-settings.js";
 import { registerSafetyCardHooks } from "../features/safety-cards/safety-cards.js";
 import { HandlebarsHelpers } from "../handlebars-helpers.js";
@@ -12,7 +13,7 @@ import { registerSettings } from "../settings.js";
 import { registerSocketHandlers } from "../socket/handlers.js";
 
 /**
- * Register the API, settings, Handlebars helpers, scene controls and query handlers.
+ * Register the API, settings, Handlebars helpers, scene controls, keybindings and query handlers.
  * @returns {void}
  */
 export function onInit() {
@@ -20,6 +21,7 @@ export function onInit() {
   registerSettings();
   registerSafetyCardSettings();
   registerSafetyCardHooks();
+  registerSafetyCardKeybindings();
   HandlebarsHelpers.register();
   registerSocketHandlers();
 }

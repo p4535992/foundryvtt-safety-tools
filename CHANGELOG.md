@@ -6,6 +6,7 @@ Notable changes to Safety Tools are recorded here. Entries are curated by mainta
 
 ### Added
 
+- Every safety card registers an editable keybinding (`safety-tools.card<Name>`) in Configure Controls → Keybindings. No key is bound by default, a disabled card ignores its key, and each user can add a modifier to avoid false alarms.
 - The per-card sound settings open Foundry's audio file picker.
 - The manifest opts in to Foundry 14 hot reload for styles, templates and translations.
 

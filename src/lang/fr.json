@@ -33,6 +33,36 @@
         "Description": "Revenons en arrière et rejouons ça."
       }
     },
+    "Keybindings": {
+      "X": {
+        "Name": "Afficher la Carte X",
+        "Hint": "Affiche la fenêtre de la carte sur tous les clients actifs."
+      },
+      "O": {
+        "Name": "Afficher la Carte O",
+        "Hint": "Affiche la fenêtre de la carte sur tous les clients actifs."
+      },
+      "N": {
+        "Name": "Afficher la Carte N",
+        "Hint": "Affiche la fenêtre de la carte sur tous les clients actifs."
+      },
+      "Pause": {
+        "Name": "Afficher la Carte Pause",
+        "Hint": "Affiche la fenêtre de la carte sur tous les clients actifs."
+      },
+      "Resume": {
+        "Name": "Afficher la Carte Reprise",
+        "Hint": "Affiche la fenêtre de la carte sur tous les clients actifs."
+      },
+      "FastForward": {
+        "Name": "Afficher la Carte Avance Rapide",
+        "Hint": "Affiche la fenêtre de la carte sur tous les clients actifs."
+      },
+      "Rewind": {
+        "Name": "Afficher la Carte Rembobinage",
+        "Hint": "Affiche la fenêtre de la carte sur tous les clients actifs."
+      }
+    },
     "Settings": {
       "GMOnly": {
         "Name": "Uniquement le MJ ?",

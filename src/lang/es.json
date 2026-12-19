@@ -33,6 +33,36 @@
         "Description": "Rebobinemos y rehagamos esto."
       }
     },
+    "Keybindings": {
+      "X": {
+        "Name": "Mostrar la tarjeta X",
+        "Hint": "Muestra la ventana de la tarjeta en todos los clientes activos."
+      },
+      "O": {
+        "Name": "Mostrar la tarjeta O",
+        "Hint": "Muestra la ventana de la tarjeta en todos los clientes activos."
+      },
+      "N": {
+        "Name": "Mostrar la tarjeta N",
+        "Hint": "Muestra la ventana de la tarjeta en todos los clientes activos."
+      },
+      "Pause": {
+        "Name": "Mostrar la tarjeta de pausa",
+        "Hint": "Muestra la ventana de la tarjeta en todos los clientes activos."
+      },
+      "Resume": {
+        "Name": "Mostrar la tarjeta de reanudar",
+        "Hint": "Muestra la ventana de la tarjeta en todos los clientes activos."
+      },
+      "FastForward": {
+        "Name": "Mostrar la tarjeta de avance rápido",
+        "Hint": "Muestra la ventana de la tarjeta en todos los clientes activos."
+      },
+      "Rewind": {
+        "Name": "Mostrar la tarjeta de rebobinado",
+        "Hint": "Muestra la ventana de la tarjeta en todos los clientes activos."
+      }
+    },
     "Settings": {
       "GMOnly": {
         "Name": "¿Solamente GM?",
