@@ -129,7 +129,15 @@ test("lifecycle exposes the public API and active socket after services are read
   assert.equal(keybindings[0].hint, translationKey("Keybindings.X.Hint"));
   assert.deepEqual(
     keybindings.map((entry) => entry.editable),
-    SAFETY_CARD_NAMES.map(() => []),
+    [
+      [{ key: "KeyX", modifiers: ["Alt"] }],
+      [{ key: "KeyO", modifiers: ["Alt"] }],
+      [{ key: "KeyN", modifiers: ["Alt"] }],
+      [{ key: "KeyP", modifiers: ["Alt"] }],
+      [],
+      [],
+      [],
+    ],
   );
   assert.equal(typeof keybindings[0].onDown, "function");
   assert.equal(typeof renderHooks.get("renderSettingsConfig"), "function");
@@ -208,6 +216,11 @@ test("card keybindings raise enabled cards and ignore disabled ones", async (t) 
   registerSafetyCardKeybindings();
   const xCard = registrations.find((entry) => entry.action === cardKeybindingAction("X"));
   const oCard = registrations.find((entry) => entry.action === cardKeybindingAction("O"));
+  assert.deepEqual(xCard.editable, [{ key: "KeyX", modifiers: ["Alt"] }]);
+  xCard.editable[0].modifiers.push("Shift");
+  registerSafetyCardKeybindings();
+  const freshX = registrations.filter((entry) => entry.action === cardKeybindingAction("X")).at(-1);
+  assert.deepEqual(freshX.editable, [{ key: "KeyX", modifiers: ["Alt"] }]);
   assert.equal(xCard.onDown(), false);
   assert.deepEqual(shown, []);
   assert.equal(oCard.onDown(), true);

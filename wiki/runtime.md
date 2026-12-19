@@ -181,17 +181,17 @@ Use it as `{{my-module-uppercase label}}`. Regular Handlebars expressions escape
 
 Each safety card has an editable keybinding registered during `init` in the module namespace, as `safety-tools.card<Name>` such as `safety-tools.cardX`. Foundry only accepts keybinding registrations before it initializes its own keyboard manager, so the registration belongs to the init stage.
 
-| Card         | Action                         |
-| ------------ | ------------------------------ |
-| X            | `safety-tools.cardX`           |
-| O            | `safety-tools.cardO`           |
-| N            | `safety-tools.cardN`           |
-| Pause        | `safety-tools.cardPause`       |
-| Resume       | `safety-tools.cardResume`      |
-| Fast Forward | `safety-tools.cardFastForward` |
-| Rewind       | `safety-tools.cardRewind`      |
+| Card         | Action                         | Default |
+| ------------ | ------------------------------ | ------- |
+| X            | `safety-tools.cardX`           | `Alt+X` |
+| O            | `safety-tools.cardO`           | `Alt+O` |
+| N            | `safety-tools.cardN`           | `Alt+N` |
+| Pause        | `safety-tools.cardPause`       | `Alt+P` |
+| Resume       | `safety-tools.cardResume`      | —       |
+| Fast Forward | `safety-tools.cardFastForward` | —       |
+| Rewind       | `safety-tools.cardRewind`      | —       |
 
-No key is bound by default. Bindings are chosen per user in **Configure Controls → Keybindings** and stored in Foundry's client `core.keybindings` setting, so a user can add a modifier or avoid a key already used by another module. Pressing a bound key raises the same card as the matching scene control button. A disabled card ignores the key and does not consume the event, and Foundry ignores keybindings while a text input has focus.
+X, O, N and Pause ship with an `Alt`-modified default key, chosen to stay clear of the plain `X` and `N` keys the pointer module already binds. Every binding is editable and stored in Foundry's client `core.keybindings` setting, so a user can replace a default, add a modifier or bind the remaining cards. Pressing a bound key raises the same card as the matching scene control button. A disabled card ignores the key and does not consume the event, and Foundry ignores keybindings while a text input has focus.
 
 ## Optional libWrapper integration
 
