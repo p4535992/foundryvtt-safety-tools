@@ -9,31 +9,31 @@ import { SafetyCardViewOptions } from "./card-view-options.js";
 /** CSS classes that render each card as an icon or as text. */
 export const CARD_ICON_CLASSES = Object.freeze({
   [SafetyCardName.X]: Object.freeze({
-    [SafetyCardViewOptions.ShowAsIcon]: "fas fa-hand-paper",
+    [SafetyCardViewOptions.ShowAsIcon]: "fa-solid fa-hand-paper",
     [SafetyCardViewOptions.ShowAsText]: "x-card",
   }),
   [SafetyCardName.O]: Object.freeze({
-    [SafetyCardViewOptions.ShowAsIcon]: "fas fa-thumbs-up",
+    [SafetyCardViewOptions.ShowAsIcon]: "fa-solid fa-thumbs-up",
     [SafetyCardViewOptions.ShowAsText]: "o-card",
   }),
   [SafetyCardName.N]: Object.freeze({
-    [SafetyCardViewOptions.ShowAsIcon]: "fas fa-exclamation-triangle",
+    [SafetyCardViewOptions.ShowAsIcon]: "fa-solid fa-triangle-exclamation",
     [SafetyCardViewOptions.ShowAsText]: "n-card",
   }),
   [SafetyCardName.Pause]: Object.freeze({
-    [SafetyCardViewOptions.ShowAsIcon]: "fas fa-pause",
+    [SafetyCardViewOptions.ShowAsIcon]: "fa-solid fa-pause",
     [SafetyCardViewOptions.ShowAsText]: "pause-card",
   }),
   [SafetyCardName.Resume]: Object.freeze({
-    [SafetyCardViewOptions.ShowAsIcon]: "fas fa-play",
+    [SafetyCardViewOptions.ShowAsIcon]: "fa-solid fa-play",
     [SafetyCardViewOptions.ShowAsText]: "resume-card",
   }),
   [SafetyCardName.FastForward]: Object.freeze({
-    [SafetyCardViewOptions.ShowAsIcon]: "fas fa-forward",
+    [SafetyCardViewOptions.ShowAsIcon]: "fa-solid fa-forward",
     [SafetyCardViewOptions.ShowAsText]: "fast-forward-card",
   }),
   [SafetyCardName.Rewind]: Object.freeze({
-    [SafetyCardViewOptions.ShowAsIcon]: "fas fa-backward",
+    [SafetyCardViewOptions.ShowAsIcon]: "fa-solid fa-backward",
     [SafetyCardViewOptions.ShowAsText]: "rewind-card",
   }),
 });

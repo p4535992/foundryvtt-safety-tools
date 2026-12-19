@@ -1,8 +1,7 @@
 {
   "safety-tools": {
     "Control": {
-      "Title": "Safety Tools",
-      "Dummy": "Active tool that does nothing"
+      "Title": "Safety Tools"
     },
     "Cards": {
       "X": {

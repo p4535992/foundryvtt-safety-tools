@@ -51,6 +51,7 @@ export function registerSafetyCardSettings() {
       scope: "world",
       config: true,
       type: String,
+      filePicker: "audio",
       default: defaultCardSoundPath(),
     });
   }

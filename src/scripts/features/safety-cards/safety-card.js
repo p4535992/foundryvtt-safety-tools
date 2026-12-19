@@ -68,7 +68,7 @@ export class SafetyCard {
     logger.debug(`Showing the ${this.name} card.`);
     this.#playSound();
     const application = await this.#getWindow();
-    await application.render({ force: true, focus: true });
+    await application.render({ force: true });
     return true;
   }
 
@@ -117,7 +117,11 @@ export class SafetyCard {
     const sound = game.settings.get(MODULE_ID, cardSoundSettingKey(this.name));
     if (!sound) return;
     logger.debug(`Playing the ${this.name} card sound.`);
-    foundry.audio.AudioHelper.play({ src: sound, loop: false, autoplay: true });
+    void Promise.resolve()
+      .then(() => foundry.audio.AudioHelper.play({ src: sound, loop: false, autoplay: true }))
+      .catch((error) => {
+        logger.warn(`Could not play the ${this.name} card sound.`, error);
+      });
   }
 
   /**

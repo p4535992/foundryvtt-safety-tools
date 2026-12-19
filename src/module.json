@@ -50,5 +50,11 @@
   "readme": "https://github.com/p4535992/foundryvtt-safety-tools/blob/main/README.md",
   "bugs": "https://github.com/p4535992/foundryvtt-safety-tools/issues",
   "changelog": "https://github.com/p4535992/foundryvtt-safety-tools/releases",
+  "flags": {
+    "hotReload": {
+      "extensions": ["css", "hbs", "json"],
+      "paths": ["styles", "templates", "lang"]
+    }
+  },
   "media": []
 }

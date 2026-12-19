@@ -5,6 +5,8 @@
 
 /** @import { SafetyToolsLayerClass } from "../../types.js" */
 
+import { MODULE_ID } from "../../constants.js";
+
 /**
  * Resolve Foundry's interaction layer base class.
  * @returns {SafetyToolsLayerClass}
@@ -21,5 +23,13 @@ function resolveInteractionLayer() {
  */
 export function createSafetyToolsLayer() {
   const InteractionLayer = resolveInteractionLayer();
-  return class SafetyToolsLayer extends InteractionLayer {};
+  return class SafetyToolsLayer extends InteractionLayer {
+    /**
+     * Name the control group that activating this layer selects.
+     * @returns {{name: string}}
+     */
+    static get layerOptions() {
+      return Object.assign(super.layerOptions, { name: MODULE_ID });
+    }
+  };
 }

@@ -13,8 +13,8 @@ import { createSafetyToolsLayer } from "./safety-tools-layer.js";
 import { SafetyCard } from "./safety-card.js";
 import { SafetyCardViewOptions } from "./card-view-options.js";
 
-/** Tool that keeps the safety cards control group active without showing a card. */
-export const DUMMY_TOOL_NAME = "dummytool";
+/** Position of the safety cards control group after Foundry's core groups. */
+const CONTROL_ORDER = 9;
 
 /** Card instances created on first use. @type {Map<string, SafetyCard> | null} */
 let registry = null;
@@ -82,7 +82,8 @@ export function refreshSafetyCards() {
     const update = { viewOption: readViewOption(card.name), gmOnly };
     card.update(update);
   }
-  ui.controls?.render({ force: true });
+  // Foundry 14 rebuilds the control list only when a render resets it.
+  ui.controls?.render({ force: true, reset: true });
 }
 
 /**
@@ -92,42 +93,40 @@ export function refreshSafetyCards() {
 function buildTools() {
   /** @type {Record<string, Record<string, unknown>>} */
   const tools = {};
+  let order = 0;
   for (const card of getSafetyCards().values()) {
+    if (!card.visible) continue;
+    order += 1;
     tools[card.name] = {
       name: card.name,
+      order,
       title: card.description,
       icon: card.icon,
       button: true,
-      visible: card.visible,
       onChange: () => {
         void card.trigger();
       },
     };
   }
-  tools[DUMMY_TOOL_NAME] = {
-    name: DUMMY_TOOL_NAME,
-    title: translationKey("Control.Dummy"),
-    icon: "fas fa-wrench",
-    toggle: true,
-    visible: true,
-    onChange: () => {},
-  };
   return tools;
 }
 
 /**
  * Add the safety cards control group to the scene controls.
+ * Foundry 14 keeps a control whose tools are all disabled, while dropping the
+ * active control group makes SceneControls fail to render.
  * @param {Record<string, Record<string, unknown>>} controls
  * @returns {void}
  */
 function onGetSceneControlButtons(controls) {
   controls[MODULE_ID] = {
     name: MODULE_ID,
+    order: CONTROL_ORDER,
     title: translationKey("Control.Title"),
-    icon: "fas fa-hard-hat",
-    layer: MODULE_ID,
-    activeTool: DUMMY_TOOL_NAME,
-    visible: true,
+    icon: "fa-solid fa-hard-hat",
+    onChange: (_event, active) => {
+      if (active) canvas[MODULE_ID]?.activate();
+    },
     tools: buildTools(),
   };
 }

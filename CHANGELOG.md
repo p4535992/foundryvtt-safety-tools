@@ -4,6 +4,16 @@ Notable changes to Safety Tools are recorded here. Entries are curated by mainta
 
 ## [Unreleased]
 
+### Added
+
+- The per-card sound settings open Foundry's audio file picker.
+- The manifest opts in to Foundry 14 hot reload for styles, templates and translations.
+
+### Changed
+
+- Scene controls follow the Foundry 14 contract: the safety cards group is ordered after the core groups, its tools are ordered buttons with `fa-solid` icons, activating the group activates the module canvas layer, and a settings change rebuilds the control list with a reset render. The placeholder tool is gone, and the group stays registered when every card is disabled.
+- The card window no longer passes the unsupported `focus` render option, and a card sound that cannot be played is logged instead of leaving an unhandled rejection.
+
 ## [14.1.0] - 2026-12-18
 
 ### Added
